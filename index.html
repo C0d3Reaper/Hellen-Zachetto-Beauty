@@ -329,9 +329,15 @@
                     <p class="text-[11px] text-brand-muted">Cílios Volumosos &amp; Sobrancelhas</p>
                   </div>
                 </div>
-                <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-magenta bg-white px-2.5 py-1 rounded-full border border-pink-100">
-                  <i class="ph-fill ph-star text-amber-400"></i> 5.0
-                </span>
+                <!-- Nota do Google: preenchida automaticamente por /api/avaliacoes (functions/api/avaliacoes.js).
+                     Fica escondida enquanto a API não estiver configurada ou houver poucas avaliações. -->
+                <a id="googleRating" href="#" target="_blank" rel="noopener noreferrer" hidden
+                   class="inline-flex items-center gap-1 text-xs font-bold text-brand-magenta bg-white px-2.5 py-1 rounded-full border border-pink-100 hover:border-brand-magenta/40 transition-colors"
+                   title="Ver avaliações no Google">
+                  <i class="ph-fill ph-star text-amber-400"></i>
+                  <span data-rating></span>
+                  <span data-count class="font-medium text-brand-muted"></span>
+                </a>
               </div>
             </div>
           </div>
@@ -1612,11 +1618,28 @@
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
+    // 8. NOTA DO GOOGLE EM TEMPO REAL (via Cloudflare Pages Function, chave escondida no servidor)
+    const MIN_AVALIACOES = 5; // só mostra a nota a partir dessa quantidade de avaliações
+    function loadGoogleRating() {
+      fetch('/api/avaliacoes')
+        .then(r => r.ok ? r.json() : null)
+        .then(data => {
+          if (!data || !data.rating || (data.count || 0) < MIN_AVALIACOES) return;
+          const el = document.getElementById('googleRating');
+          el.querySelector('[data-rating]').textContent = data.rating.toFixed(1).replace('.', ',');
+          el.querySelector('[data-count]').textContent = `(${data.count} no Google)`;
+          if (data.url) el.href = data.url;
+          el.hidden = false;
+        })
+        .catch(() => {});
+    }
+
     // Initialize on load
     window.addEventListener('DOMContentLoaded', () => {
       populateModalSelect();
       renderCatalog();
       initBeforeAfterSliders();
+      loadGoogleRating();
     });
   </script>
 </body>

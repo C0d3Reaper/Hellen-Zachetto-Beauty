@@ -49,3 +49,16 @@ Enquanto a foto não existir, o desenho provisório continua no lugar. Detalhes 
 ## Medição
 
 Toda mensagem que sai do site começa com "Vim pelo site" e termina com um código da parte do site onde a cliente clicou: `[s-inicio]`, `[s-catalogo]`, `[s-antes-depois]`, `[s-sobre]`, `[s-header]`, `[s-flutuante]`, `[s-rodape]`. Contando essas mensagens no WhatsApp dá para saber quantos agendamentos o site trouxe e qual botão funciona melhor.
+
+## Nota do Google automática
+
+`functions/api/avaliacoes.js` é uma Pages Function: o Cloudflare a publica sozinho, sem build. Ela consulta a Places API (New), guarda a resposta por 24h e o site mostra a nota e a quantidade de avaliações com link para o Google. Sem configuração, ou com menos de 5 avaliações (`MIN_AVALIACOES` no index.html), a nota simplesmente não aparece.
+
+Para ativar:
+1. Google Cloud Console: crie um projeto, ative o faturamento e a **Places API (New)**.
+2. Crie uma chave de API e restrinja-a só à Places API (New).
+3. Em Cotas, limite a Places API a umas 100 requisições por dia (trava contra cobrança surpresa).
+4. Descubra o Place ID do perfil (Place ID Finder do Google).
+5. Cloudflare Pages → Settings → Variables and Secrets: `GOOGLE_PLACES_API_KEY` (Secret) e `GOOGLE_PLACE_ID`. Faça um novo deploy.
+
+O cache só funciona no domínio próprio. No `*.pages.dev`, cada visita consulta o Google, por isso ative depois de ligar o domínio.

@@ -1,0 +1,1671 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Hellen Zachetto Beauty | Extensão de Cílios & Sobrancelhas em Mauá - SP</title>
+  <meta name="description" content="Realce a beleza do seu olhar no Studio Hellen Zachetto Beauty em Mauá - SP. Especialista em cílios volumosos, técnicas gringas, Linha Mega +30 dias, Lash Lifting e Brow Lamination." />
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              magenta: '#E11D74',
+              bubblegum: '#EC407A',
+              softPink: '#F48FB1',
+              deep: '#9D174D',
+              blush: '#FFF8FA',
+              petal: '#FCE7F3',
+              gold: '#C59B27',
+              goldBright: '#E6C35C',
+              goldDark: '#9A7414',
+              roseGold: '#C59B27',
+              roseGoldLight: '#F4E3D7',
+              ink: '#1F1219',
+              muted: '#6B4C5B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Cinzel"', '"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -5px rgba(225, 29, 116, 0.09)',
+            'gold': '0 10px 30px -6px rgba(197, 155, 39, 0.25)',
+            'glow': '0 12px 28px -6px rgba(225, 29, 116, 0.35)',
+            'card': '0 4px 20px -2px rgba(31, 18, 25, 0.05)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF8FA;
+      color: #1F1219;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle glassmorphism and decorative gradients */
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(circle at 50% 12%, rgba(244, 143, 177, 0.22) 0%, rgba(255, 248, 250, 0) 52%),
+        radial-gradient(circle at 85% 35%, rgba(236, 64, 122, 0.12) 0%, rgba(255, 248, 250, 0) 50%),
+        radial-gradient(circle at 12% 75%, rgba(197, 155, 39, 0.12) 0%, rgba(255, 248, 250, 0) 50%),
+        #FFF8FA;
+    }
+
+    .catalog-pink-banner {
+      background: linear-gradient(135deg, #F48FB1 0%, #EC407A 55%, #E11D74 100%);
+    }
+
+    .text-gradient-magenta {
+      background: linear-gradient(135deg, #E11D74 0%, #EC407A 55%, #C59B27 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-foil-glow {
+      filter: drop-shadow(0 2px 10px rgba(197, 155, 39, 0.22));
+    }
+
+    .gold-dark-glow {
+      filter: drop-shadow(0 0 12px rgba(230, 195, 92, 0.55));
+    }
+
+    .btn-primary-gradient {
+      background: linear-gradient(135deg, #E11D74 0%, #EC407A 100%);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .btn-primary-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(225, 29, 116, 0.45);
+    }
+
+    /* Custom Before/After Interactive Slider */
+    .ba-slider-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    .ba-after-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.28);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle-circle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #E11D74, #FF2E88);
+      border: 3px solid #FFFFFF;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(225, 29, 116, 0.4);
+    }
+
+    /* Hide scrollbar on filter pills */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gentle floating animation for WhatsApp button */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.25); opacity: 0; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .whatsapp-ring::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #25D366;
+      z-index: -1;
+      animation: pulseRing 2.2s infinite;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-magenta selection:text-white">
+
+  <!-- ==================== 1. NAVBAR MINIMALISTA ==================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-pink-100/90 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo Oficial Compacta no Header -->
+        <a href="#inicio" class="flex items-center group py-1" aria-label="Studio Hellen Zachetto Beauty - Início">
+          <svg class="h-12 sm:h-14 w-auto gold-foil-glow group-hover:scale-[1.02] transition-transform" viewBox="0 0 420 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldNavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#B08418" />
+                <stop offset="35%" stop-color="#DFB94B" />
+                <stop offset="65%" stop-color="#C59B27" />
+                <stop offset="100%" stop-color="#9B7210" />
+              </linearGradient>
+            </defs>
+            <!-- Arabesco Esquerdo + Laço -->
+            <path d="M178 36 C162 24, 144 43, 134 39 C125 35, 129 25, 135 28 C141 31, 135 43, 116 41 C98 39, 82 32, 66 39" stroke="url(#goldNavGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <g transform="translate(62, 40) rotate(-14)">
+              <path d="M0 0 C-10 -9, -18 -5, -15 3 C-12 9, -4 5, 0 0 Z" stroke="url(#goldNavGrad)" stroke-width="2.1" fill="none"/>
+              <path d="M0 0 C10 -9, 18 -5, 15 3 C12 9, 4 5, 0 0 Z" stroke="url(#goldNavGrad)" stroke-width="2.1" fill="none"/>
+              <path d="M-2 2 L-11 14 M2 2 L11 14" stroke="url(#goldNavGrad)" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="2.2" fill="url(#goldNavGrad)"/>
+            </g>
+            <!-- Monograma Caligráfico hz -->
+            <text x="210" y="45" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="48" fill="url(#goldNavGrad)">hz</text>
+            <!-- Arabesco Direito + Laço -->
+            <path d="M242 36 C258 24, 276 43, 286 39 C295 35, 291 25, 285 28 C279 31, 285 43, 304 41 C322 39, 338 32, 354 39" stroke="url(#goldNavGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <g transform="translate(358, 40) rotate(14)">
+              <path d="M0 0 C-10 -9, -18 -5, -15 3 C-12 9, -4 5, 0 0 Z" stroke="url(#goldNavGrad)" stroke-width="2.1" fill="none"/>
+              <path d="M0 0 C10 -9, 18 -5, 15 3 C12 9, 4 5, 0 0 Z" stroke="url(#goldNavGrad)" stroke-width="2.1" fill="none"/>
+              <path d="M-2 2 L-11 14 M2 2 L11 14" stroke="url(#goldNavGrad)" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="2.2" fill="url(#goldNavGrad)"/>
+            </g>
+            <!-- Tipografia Principal -->
+            <text x="210" y="88" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="33" letter-spacing="1.8" fill="url(#goldNavGrad)">HELLEN ZACHETTO</text>
+            <!-- Subtítulo -->
+            <text x="210" y="114" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-weight="600" font-size="16" letter-spacing="4" fill="url(#goldNavGrad)">STUDIO DE BELEZA</text>
+          </svg>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-muted">
+          <a href="#sobre" class="hover:text-brand-magenta transition-colors">Sobre</a>
+          <a href="#catalogo" class="hover:text-brand-magenta transition-colors">Catálogo</a>
+          <a href="#antes-depois" class="hover:text-brand-magenta transition-colors">Antes &amp; Depois</a>
+          <a href="#pagamento" class="hover:text-brand-magenta transition-colors">Pagamento</a>
+        </nav>
+
+        <!-- Quick CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button
+            onclick="openBookingModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full btn-primary-gradient text-white text-sm font-semibold shadow-soft cursor-pointer"
+          >
+            <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+            <span>Agendar Horário</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            aria-label="Abrir menu"
+            class="md:hidden p-2.5 rounded-xl bg-white border border-pink-100 text-brand-ink hover:text-brand-magenta transition-colors"
+          >
+            <i class="ph ph-list text-2xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-pink-100 px-4 pt-3 pb-6 space-y-3 shadow-lg">
+      <a href="#sobre" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-brand-ink hover:bg-brand-blush hover:text-brand-magenta">Sobre a Profissional</a>
+      <a href="#catalogo" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-brand-ink hover:bg-brand-blush hover:text-brand-magenta">Catálogo de Serviços</a>
+      <a href="#antes-depois" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-brand-ink hover:bg-brand-blush hover:text-brand-magenta">Antes &amp; Depois</a>
+      <a href="#pagamento" class="mobile-link block py-2.5 px-3 rounded-xl text-base font-medium text-brand-ink hover:bg-brand-blush hover:text-brand-magenta">Formas de Pagamento</a>
+      <div class="pt-2">
+        <button
+          onclick="openBookingModal()"
+          class="w-full py-3.5 px-5 rounded-2xl btn-primary-gradient text-white font-semibold flex items-center justify-center gap-2 shadow-glow"
+        >
+          <i class="ph-fill ph-whatsapp-logo text-xl"></i>
+          <span>Agendar pelo WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="inicio" class="hero-gradient relative pt-8 pb-20 lg:pt-12 lg:pb-28 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- BLOCO DE ABERTURA COM LOGO OFICIAL EM GRANDE DESTAQUE -->
+      <div class="flex flex-col items-center text-center mb-10 lg:mb-14">
+        <div class="w-full max-w-2xl mx-auto bg-white/95 backdrop-blur-md rounded-[2.25rem] px-6 py-7 sm:px-12 sm:py-9 border border-amber-200/70 shadow-gold relative overflow-hidden">
+          <!-- Detalhes sutis de brilho nos cantos -->
+          <div class="absolute -top-12 -left-12 w-36 h-36 rounded-full bg-pink-200/25 blur-2xl pointer-events-none"></div>
+          <div class="absolute -bottom-12 -right-12 w-36 h-36 rounded-full bg-amber-200/30 blur-2xl pointer-events-none"></div>
+
+          <!-- Logotipo Oficial SVG Fiel à Identidade da Marca -->
+          <svg class="w-full max-w-[460px] mx-auto h-auto gold-foil-glow" viewBox="0 0 640 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Oficial Hellen Zachetto Studio de Beleza">
+            <defs>
+              <linearGradient id="officialGoldHero" x1="0%" y1="0%" x2="100%" y2="85%">
+                <stop offset="0%" stop-color="#A87C12" />
+                <stop offset="28%" stop-color="#E3BE52" />
+                <stop offset="52%" stop-color="#C59B27" />
+                <stop offset="78%" stop-color="#E7C663" />
+                <stop offset="100%" stop-color="#9E7410" />
+              </linearGradient>
+            </defs>
+
+            <!-- Arabesco Ondulado Esquerdo com Loop -->
+            <path d="M270 58 C246 40, 220 68, 203 61 C190 56, 195 41, 204 45 C213 49, 204 68, 176 64 C148 60, 122 50, 96 61" stroke="url(#officialGoldHero)" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Laço Esquerdo Delicado -->
+            <g transform="translate(88, 63) rotate(-15)">
+              <path d="M0 0 C-15 -14, -27 -8, -22 4 C-18 14, -6 8, 0 0 Z" stroke="url(#officialGoldHero)" stroke-width="2.8" fill="none"/>
+              <path d="M0 0 C15 -14, 27 -8, 22 4 C18 14, 6 8, 0 0 Z" stroke="url(#officialGoldHero)" stroke-width="2.8" fill="none"/>
+              <path d="M-3 3 L-16 21 M3 3 L16 21" stroke="url(#officialGoldHero)" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="3.2" fill="url(#officialGoldHero)"/>
+            </g>
+
+            <!-- Monograma Caligráfico Central "hz" -->
+            <text x="320" y="72" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="76" fill="url(#officialGoldHero)">hz</text>
+
+            <!-- Arabesco Ondulado Direito com Loop -->
+            <path d="M370 58 C394 40, 420 68, 437 61 C450 56, 445 41, 436 45 C427 49, 436 68, 464 64 C492 60, 518 50, 544 61" stroke="url(#officialGoldHero)" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Laço Direito Delicado -->
+            <g transform="translate(552, 63) rotate(15)">
+              <path d="M0 0 C-15 -14, -27 -8, -22 4 C-18 14, -6 8, 0 0 Z" stroke="url(#officialGoldHero)" stroke-width="2.8" fill="none"/>
+              <path d="M0 0 C15 -14, 27 -8, 22 4 C18 14, 6 8, 0 0 Z" stroke="url(#officialGoldHero)" stroke-width="2.8" fill="none"/>
+              <path d="M-3 3 L-16 21 M3 3 L16 21" stroke="url(#officialGoldHero)" stroke-width="2.8" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="3.2" fill="url(#officialGoldHero)"/>
+            </g>
+
+            <!-- Nome Principal Serifado Clássico -->
+            <text x="320" y="138" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="50" letter-spacing="2.6" fill="url(#officialGoldHero)">HELLEN ZACHETTO</text>
+
+            <!-- Subtítulo Espaçado -->
+            <text x="320" y="178" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-weight="600" font-size="24" letter-spacing="6" fill="url(#officialGoldHero)">STUDIO DE BELEZA</text>
+          </svg>
+
+          <!-- Selo de Localização integrado logo abaixo da marca -->
+          <div class="mt-4 pt-4 border-t border-pink-100/90 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold text-brand-deep">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-pink-50 border border-pink-200/70">
+              <i class="ph-fill ph-map-pin text-brand-magenta"></i>
+              <span>Mauá - SP</span>
+            </span>
+            <span class="text-brand-gold">•</span>
+            <span class="text-brand-muted">Extensão de Cílios &amp; Design de Sobrancelhas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <!-- Exclusive Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-200/80 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-brand-bubblegum animate-pulse"></span>
+            <span class="text-xs sm:text-sm font-semibold text-brand-deep tracking-wide">
+              Atendimento Exclusivo com Hora Marcada • Mauá - SP
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-brand-ink leading-[1.12] tracking-tight">
+            Realce a beleza do seu olhar com <span class="text-gradient-magenta italic">elegância, conforto</span> e confiança.
+          </h1>
+
+          <!-- Persuasive Subheadline -->
+          <p class="text-base sm:text-lg text-brand-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            No <strong class="text-brand-ink font-semibold">Studio Hellen Zachetto Beauty</strong>, cada procedimento é personalizado para harmonizar com os traços do seu rosto — do efeito natural e delicado ao volume marcante com técnicas gringas de alta retenção.
+          </p>
+
+          <!-- Primary CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#catalogo"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl btn-primary-gradient text-white font-semibold text-base flex items-center justify-center gap-2.5 shadow-glow"
+            >
+              <span>Ver Catálogo de Serviços</span>
+              <i class="ph-bold ph-arrow-down text-lg"></i>
+            </a>
+
+            <button
+              onclick="openBookingModal()"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-pink-50/80 text-brand-ink border-2 border-amber-300/80 font-semibold text-base flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-card"
+            >
+              <i class="ph-fill ph-whatsapp-logo text-xl text-[#25D366]"></i>
+              <span>Agendar pelo WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-4 grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto lg:mx-0 border-t border-pink-200/60">
+            <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2 text-center sm:text-left">
+              <div class="w-9 h-9 rounded-xl bg-pink-100/80 text-brand-magenta flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-crown text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-brand-ink">Técnicas Gringas</p>
+                <p class="text-[11px] text-brand-muted">Mapeamento exclusivo</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2 text-center sm:text-left">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-brand-gold flex items-center justify-center shrink-0 border border-amber-200/60">
+                <i class="ph-fill ph-heart text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-brand-ink">Atendimento VIP</p>
+                <p class="text-[11px] text-brand-muted">Conforto e bem-estar</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center lg:items-start gap-2 text-center sm:text-left">
+              <div class="w-9 h-9 rounded-xl bg-pink-100/80 text-brand-magenta flex items-center justify-center shrink-0">
+                <i class="ph-fill ph-calendar-check text-lg"></i>
+              </div>
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-brand-ink">Linha Mega</p>
+                <p class="text-[11px] text-brand-muted">Volume +30 dias</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Editorial Visual Frame -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative mx-auto max-w-md">
+            <!-- Decorative Gold Offset Border -->
+            <div class="absolute -inset-3 rounded-[2.25rem] border-2 border-brand-gold/45 rotate-2 pointer-events-none"></div>
+            <div class="absolute -inset-3 rounded-[2.25rem] bg-gradient-to-tr from-pink-200/45 via-transparent to-amber-100/45 -rotate-2 pointer-events-none"></div>
+
+            <!-- Main Editorial Frame Card -->
+            <div class="relative rounded-[2rem] overflow-hidden bg-white p-3 shadow-soft border border-pink-100">
+              <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-[#F8BBD0]/60 via-rose-50 to-amber-50 flex flex-col items-center justify-center text-center p-6">
+                <!-- Artistic SVG Lash & Eye Illustration + Photo Placeholder -->
+                <div class="w-24 h-24 rounded-full bg-white/95 shadow-soft flex items-center justify-center mb-4 border border-amber-200/80">
+                  <svg class="w-14 h-14 text-brand-magenta" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 34C15 22 24 18 32 18C40 18 49 22 56 34C49 43 40 46 32 46C24 46 15 43 8 34Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="32" cy="32" r="7" stroke="#C59B27" stroke-width="2.5"/>
+                    <circle cx="32" cy="32" r="2.5" fill="currentColor"/>
+                    <path d="M16 24L11 16M22 20L19 11M28 18L27 9M36 18L37 9M42 20L45 11M48 24L53 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold uppercase tracking-widest text-brand-magenta mb-2 border border-pink-100">
+                  Espaço Editorial • Foto Destaque
+                </span>
+                <p class="font-serif text-xl font-semibold text-brand-ink">
+                  Olhar Marcante &amp; Sofisticado
+                </p>
+                <p class="text-xs text-brand-muted mt-1 max-w-xs">
+                  Área reservada para foto principal do estúdio ou close-up assinatura da extensão de cílios.
+                </p>
+              </div>
+
+              <!-- Floating Studio Highlight Pill -->
+              <div class="mt-3 px-4 py-3 rounded-2xl bg-brand-blush border border-pink-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#DFB94B] to-[#9B7210] text-white flex items-center justify-center font-script text-xl shadow-sm">
+                    hz
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-brand-ink">Hellen Zachetto • Studio de Beleza</p>
+                    <p class="text-[11px] text-brand-muted">Cílios Volumosos &amp; Sobrancelhas</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-xs font-bold text-brand-magenta bg-white px-2.5 py-1 rounded-full border border-pink-100">
+                  <i class="ph-fill ph-star text-amber-400"></i> 5.0
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SOBRE A PROFISSIONAL ==================== -->
+  <section id="sobre" class="py-20 bg-white border-y border-pink-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+        <!-- Portrait Placeholder Column -->
+        <div class="lg:col-span-5 order-2 lg:order-1">
+          <div class="relative max-w-md mx-auto">
+            <div class="aspect-[4/5] rounded-[2rem] bg-gradient-to-b from-brand-petal/70 via-brand-blush to-amber-50/70 border border-pink-200/70 p-6 flex flex-col justify-between shadow-soft relative overflow-hidden">
+              <!-- Decorative corner sparkle -->
+              <div class="flex items-center justify-between">
+                <span class="px-3.5 py-1.5 rounded-full bg-white text-xs font-bold text-brand-magenta shadow-sm">
+                  Desde 2025 no mercado
+                </span>
+                <span class="w-10 h-10 rounded-full bg-white/90 text-brand-roseGold flex items-center justify-center shadow-sm">
+                  <i class="ph-fill ph-sparkle text-lg"></i>
+                </span>
+              </div>
+
+              <!-- Center Portrait Frame Placeholder -->
+              <div class="my-auto text-center py-6">
+                <div class="w-28 h-28 mx-auto rounded-full bg-white border-4 border-pink-100 shadow-soft flex items-center justify-center mb-4">
+                  <i class="ph-thin ph-user-circle text-6xl text-brand-magenta/70"></i>
+                </div>
+                <p class="font-serif text-lg font-semibold text-brand-ink">Hellen Cristina Zachetto</p>
+                <p class="text-xs text-brand-muted mt-1">Espaço reservado para retrato profissional</p>
+              </div>
+
+              <!-- Bottom Instagram Banner inside frame -->
+              <a
+                href="https://www.instagram.com/hellenzachettobeauty?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-4 rounded-2xl bg-white/95 hover:bg-white border border-pink-100 flex items-center justify-between transition-all group shadow-sm"
+              >
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center">
+                    <i class="ph-bold ph-instagram-logo text-lg"></i>
+                  </div>
+                  <div class="text-left">
+                    <p class="text-xs font-bold text-brand-ink">@hellenzachettobeauty</p>
+                    <p class="text-[10px] text-brand-muted">Acompanhe os resultados reais</p>
+                  </div>
+                </div>
+                <i class="ph-bold ph-arrow-up-right text-brand-magenta group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bio & Value Proposition Column -->
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-magenta">
+            <span class="w-8 h-[2px] bg-brand-magenta"></span>
+            <span>Sobre a Especialista</span>
+          </div>
+
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-ink leading-tight">
+            Hellen Cristina Zachetto
+          </h2>
+
+          <p class="text-lg font-medium text-brand-deep">
+            Especialista em cílios volumosos e técnicas gringas, atuando no mercado desde 2025 em Mauá - SP.
+          </p>
+
+          <p class="text-base text-brand-muted leading-relaxed">
+            Acredito que cada mulher possui uma beleza única — e o papel da extensão de cílios e do design de sobrancelhas é realçar sua expressão natural com segurança e precisão. Seja para quem busca um <strong class="text-brand-ink">resultado delicado e natural</strong> para o dia a dia ou <strong class="text-brand-ink">estilos marcantes e chamativos</strong>, cada atendimento é planejado sob medida.
+          </p>
+
+          <p class="text-base text-brand-muted leading-relaxed">
+            O estúdio foi pensado nos mínimos detalhes para proporcionar um <strong class="text-brand-ink">ambiente exclusivo, acolhedor e relaxante</strong>, unindo conforto, biossegurança e materiais de alta performance para elevar sua autoestima e bem-estar.
+          </p>
+
+          <!-- Value Pillars -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-brand-blush border border-pink-100 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white text-brand-magenta flex items-center justify-center shrink-0 shadow-sm">
+                <i class="ph-fill ph-sparkle text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-brand-ink">Do Delicado ao Marcante</h3>
+                <p class="text-xs text-brand-muted mt-1">Curvaturas, tamanhos e fios (Preto ou Marrom) adaptados ao seu estilo.</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-brand-blush border border-pink-100 flex items-start gap-3">
+              <div class="w-10 h-10 rounded-xl bg-white text-brand-roseGold flex items-center justify-center shrink-0 shadow-sm">
+                <i class="ph-fill ph-armchair text-xl"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-brand-ink">Conforto &amp; Confiança</h3>
+                <p class="text-xs text-brand-muted mt-1">Atendimento individualizado com hora marcada em Mauá - SP.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram Direct CTA -->
+          <div class="pt-3 flex flex-wrap items-center gap-4">
+            <a
+              href="https://www.instagram.com/hellenzachettobeauty?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-brand-ink hover:bg-brand-deep text-white text-sm font-semibold transition-colors shadow-card"
+            >
+              <i class="ph-bold ph-instagram-logo text-lg text-brand-bubblegum"></i>
+              <span>Seguir no Instagram</span>
+            </a>
+
+            <button
+              onclick="openBookingModal()"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-pink-50 hover:bg-pink-100 text-brand-magenta text-sm font-semibold transition-colors cursor-pointer"
+            >
+              <span>Tirar dúvidas no WhatsApp</span>
+              <i class="ph-bold ph-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. CATÁLOGO COMPLETO DE SERVIÇOS ==================== -->
+  <section id="catalogo" class="py-20 bg-brand-blush">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-10">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100/80 text-brand-magenta text-xs font-bold uppercase tracking-widest">
+          <i class="ph-fill ph-sparkle"></i> Menu de Procedimentos
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-ink">
+          Catálogo Completo de Serviços
+        </h2>
+        <p class="text-sm sm:text-base text-brand-muted">
+          Explore todas as técnicas disponíveis, compare investimentos e valores de manutenção, ou simule com <strong class="text-brand-ink">Fio Marrom</strong> antes de agendar.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Tabs + Fio Marrom Simulator Bar -->
+      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-pink-100 mb-10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+
+          <!-- Category Filter Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" role="tablist" aria-label="Categorias de serviços">
+            <button
+              data-filter="all"
+              class="filter-tab active shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer btn-primary-gradient text-white shadow-sm"
+            >
+              Todos (17)
+            </button>
+            <button
+              data-filter="tradicionais"
+              class="filter-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-brand-blush text-brand-muted hover:text-brand-magenta border border-pink-100"
+            >
+              Extensão de Cílios - Tradicionais
+            </button>
+            <button
+              data-filter="mega"
+              class="filter-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-brand-blush text-brand-muted hover:text-brand-magenta border border-pink-100"
+            >
+              Linha Mega (+30 Dias)
+            </button>
+            <button
+              data-filter="sobrancelhas"
+              class="filter-tab shrink-0 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-brand-blush text-brand-muted hover:text-brand-magenta border border-pink-100"
+            >
+              Sobrancelhas &amp; Lash Lifting
+            </button>
+          </div>
+
+          <!-- Interactive Brown Lash (Fio Marrom) Simulator Toggle -->
+          <div class="flex items-center justify-between sm:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-pink-100">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-[#6F4E37] inline-block"></span>
+              <span class="text-xs sm:text-sm font-semibold text-brand-ink">Simular com Fio Marrom</span>
+            </div>
+            <button
+              id="brownLashToggle"
+              type="button"
+              role="switch"
+              aria-checked="false"
+              class="relative inline-flex h-7 w-13 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-pink-200 transition-colors duration-200 ease-in-out focus:outline-none"
+              style="width: 52px;"
+            >
+              <span
+                id="brownLashKnob"
+                class="pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out translate-x-0"
+              ></span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Dynamic Catalog Sections Container -->
+      <div id="catalogContainer" class="space-y-14">
+        <!-- Populated cleanly via JavaScript to guarantee 100% factual accuracy and interactivity -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. GALERIA INTERATIVA DE ANTES & DEPOIS ==================== -->
+  <section id="antes-depois" class="py-20 bg-white border-t border-pink-100/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-brand-roseGold text-xs font-bold uppercase tracking-widest border border-amber-200/60">
+          <i class="ph-fill ph-sparkle"></i> Transformação Real do Olhar
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-ink">
+          Antes &amp; Depois Interativo
+        </h2>
+        <p class="text-sm sm:text-base text-brand-muted">
+          Arraste o controle deslizante para visualizar o impacto da curvatura, preenchimento e mapeamento personalizado no olhar.
+        </p>
+      </div>
+
+      <!-- Interactive Comparison Sliders Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Showcase 1: Volume Wispy / Técnicas Gringas -->
+        <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card">
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+            <!-- BEFORE Layer -->
+            <div class="w-full h-full bg-gradient-to-br from-stone-200 via-stone-100 to-amber-50 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
+              <i class="ph-thin ph-eye-closed text-5xl text-stone-500 mb-2"></i>
+              <p class="text-xs font-semibold text-stone-700">Cílios Naturais Sem Extensão</p>
+              <p class="text-[11px] text-stone-500 mt-1">Espaço para foto real (Antes)</p>
+            </div>
+
+            <!-- AFTER Layer -->
+            <div class="ba-after-layer bg-gradient-to-br from-pink-200 via-rose-100 to-amber-100 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-brand-magenta text-white text-[11px] font-bold uppercase tracking-wider mb-2">Depois</span>
+              <i class="ph-fill ph-eye text-5xl text-brand-magenta mb-2"></i>
+              <p class="text-xs font-bold text-brand-ink">Volume Wispy • Efeito Gringo</p>
+              <p class="text-[11px] text-brand-deep mt-1">Espaço para foto real (Depois)</p>
+            </div>
+
+            <!-- Handle -->
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <i class="ph-bold ph-arrows-left-right text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 px-1 flex items-center justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-brand-ink">Volume Wispy</h3>
+              <p class="text-xs text-brand-muted">Leveza com picos estratégicos marcantes</p>
+            </div>
+            <button
+              onclick="openBookingModal('Volume Wispy', 110, 90, 'tradicionais')"
+              class="text-xs font-bold text-brand-magenta hover:text-brand-deep underline underline-offset-4 cursor-pointer"
+            >
+              Quero este &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Showcase 2: Linha Mega +30 Dias -->
+        <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card">
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+            <!-- BEFORE Layer -->
+            <div class="w-full h-full bg-gradient-to-br from-stone-200 via-stone-100 to-rose-50 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
+              <i class="ph-thin ph-eye-closed text-5xl text-stone-500 mb-2"></i>
+              <p class="text-xs font-semibold text-stone-700">Olhar Natural Sem Volume</p>
+              <p class="text-[11px] text-stone-500 mt-1">Espaço para foto real (Antes)</p>
+            </div>
+
+            <!-- AFTER Layer -->
+            <div class="ba-after-layer bg-gradient-to-br from-fuchsia-200 via-pink-100 to-rose-200 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-brand-magenta text-white text-[11px] font-bold uppercase tracking-wider mb-2">Depois</span>
+              <i class="ph-fill ph-sparkle text-5xl text-brand-magenta mb-2"></i>
+              <p class="text-xs font-bold text-brand-ink">Volume Zachetto (+30 Dias)</p>
+              <p class="text-[11px] text-brand-deep mt-1">Espaço para foto real (Depois)</p>
+            </div>
+
+            <!-- Handle -->
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <i class="ph-bold ph-arrows-left-right text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 px-1 flex items-center justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-brand-ink">Volume Zachetto</h3>
+              <p class="text-xs text-brand-muted">Assinatura exclusiva • Alta retenção +30 dias</p>
+            </div>
+            <button
+              onclick="openBookingModal('Volume Zachetto (Volume +30 dias)', 130, 100, 'mega')"
+              class="text-xs font-bold text-brand-magenta hover:text-brand-deep underline underline-offset-4 cursor-pointer"
+            >
+              Quero este &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Showcase 3: Brow Lamination & Lash Lifting -->
+        <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card md:col-span-2 lg:col-span-1">
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+            <!-- BEFORE Layer -->
+            <div class="w-full h-full bg-gradient-to-br from-stone-200 via-neutral-100 to-amber-50 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
+              <i class="ph-thin ph-user text-5xl text-stone-500 mb-2"></i>
+              <p class="text-xs font-semibold text-stone-700">Fios Desalinhados / Retos</p>
+              <p class="text-[11px] text-stone-500 mt-1">Espaço para foto real (Antes)</p>
+            </div>
+
+            <!-- AFTER Layer -->
+            <div class="ba-after-layer bg-gradient-to-br from-amber-100 via-pink-100 to-rose-100 flex flex-col items-center justify-center p-6 text-center">
+              <span class="px-3 py-1 rounded-full bg-brand-magenta text-white text-[11px] font-bold uppercase tracking-wider mb-2">Depois</span>
+              <i class="ph-fill ph-magic-wand text-5xl text-brand-magenta mb-2"></i>
+              <p class="text-xs font-bold text-brand-ink">Brow Lamination &amp; Lash Lifting</p>
+              <p class="text-[11px] text-brand-deep mt-1">Espaço para foto real (Depois)</p>
+            </div>
+
+            <!-- Handle -->
+            <div class="ba-handle">
+              <div class="ba-handle-circle">
+                <i class="ph-bold ph-arrows-left-right text-sm"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 px-1 flex items-center justify-between">
+            <div>
+              <h3 class="font-serif text-lg font-bold text-brand-ink">Brow Lamination</h3>
+              <p class="text-xs text-brand-muted">Alinhamento e volume natural por até 2 meses</p>
+            </div>
+            <button
+              onclick="openBookingModal('Brow Lamination', 100, null, 'sobrancelhas')"
+              class="text-xs font-bold text-brand-magenta hover:text-brand-deep underline underline-offset-4 cursor-pointer"
+            >
+              Quero este &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FORMAS DE PAGAMENTO E CONDIÇÕES ==================== -->
+  <section id="pagamento" class="py-20 bg-brand-blush border-t border-pink-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="text-center max-w-3xl mx-auto space-y-4 mb-12">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-100/80 text-brand-magenta text-xs font-bold uppercase tracking-widest">
+          <i class="ph-fill ph-shield-check"></i> Transparência Total
+        </div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-brand-ink">
+          Formas de Pagamento e Condições
+        </h2>
+        <p class="text-sm sm:text-base text-brand-muted">
+          Para sua comodidade e organização no dia do atendimento, confira abaixo todas as opções aceitas no estúdio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: PIX (Highlight with Functional Copy Button) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border-2 border-brand-magenta/30 shadow-soft relative overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-pink-100 text-brand-magenta flex items-center justify-center">
+                <i class="ph-fill ph-qr-code text-2xl"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+                Sem Taxas • Instantâneo
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-brand-ink mb-2">Pagamento via PIX</h3>
+            <p class="text-xs text-brand-muted mb-5">
+              Transferência rápida e sem acréscimos. Utilize a chave CPF oficial abaixo:
+            </p>
+
+            <!-- PIX Details Box -->
+            <div class="p-4 rounded-2xl bg-brand-blush border border-pink-200/80 space-y-2.5 text-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-brand-muted">Chave CPF:</span>
+                <span id="pixKeyText" class="font-mono font-bold text-brand-ink select-all">452.625.938-10</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-t border-pink-100 pt-2">
+                <span class="text-xs font-semibold text-brand-muted">Instituição:</span>
+                <span class="font-bold text-brand-ink">Banco INTER</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 border-t border-pink-100 pt-2">
+                <span class="text-xs font-semibold text-brand-muted">Titular:</span>
+                <span class="font-bold text-brand-ink text-right text-xs sm:text-sm">HELLEN CRISTINA ZACHETTO</span>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="copyPixBtn"
+            onclick="copyPixKey()"
+            class="mt-6 w-full py-3.5 px-5 rounded-2xl btn-primary-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-soft cursor-pointer"
+          >
+            <i id="copyPixIcon" class="ph-bold ph-copy text-lg"></i>
+            <span id="copyPixLabel">Copiar Chave PIX</span>
+          </button>
+        </div>
+
+        <!-- Card 2: Dinheiro -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-pink-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-roseGold flex items-center justify-center">
+                <i class="ph-fill ph-money text-2xl"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-blush text-brand-muted text-xs font-semibold border border-pink-100">
+                Presencial
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-brand-ink mb-2">Dinheiro em Espécie</h3>
+            <p class="text-sm text-brand-muted leading-relaxed mb-5">
+              Aceitamos pagamento em dinheiro diretamente no estúdio ao finalizar o seu procedimento.
+            </p>
+          </div>
+
+          <!-- Highlighted Notice -->
+          <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex items-start gap-3">
+            <i class="ph-fill ph-warning-circle text-xl text-amber-600 shrink-0 mt-0.5"></i>
+            <p class="text-xs sm:text-sm font-medium text-amber-950 leading-relaxed">
+              <strong>Aviso importante:</strong> Por gentileza, trazer o <strong>valor trocado</strong> para facilitar o atendimento.
+            </p>
+          </div>
+        </div>
+
+        <!-- Card 3: Débito / Crédito -->
+        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-pink-100 shadow-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-12 h-12 rounded-2xl bg-pink-50 text-brand-magenta flex items-center justify-center">
+                <i class="ph-fill ph-credit-card text-2xl"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-brand-blush text-brand-muted text-xs font-semibold border border-pink-100">
+                Aproximação ou Link
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-bold text-brand-ink mb-2">Débito ou Crédito</h3>
+            <p class="text-sm text-brand-muted leading-relaxed mb-5">
+              Pague com praticidade via <strong>aproximação (NFC)</strong> no atendimento ou através de <strong>link de pagamento</strong> seguro.
+            </p>
+          </div>
+
+          <!-- Highlighted Notice -->
+          <div class="p-4 rounded-2xl bg-pink-50/90 border border-pink-200/80 flex items-start gap-3">
+            <i class="ph-fill ph-info text-xl text-brand-magenta shrink-0 mt-0.5"></i>
+            <p class="text-xs sm:text-sm font-medium text-brand-deep leading-relaxed">
+              <strong>Condição transparente:</strong> Pagamentos no cartão possuem acréscimo referente à <strong>taxa da maquininha</strong>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. RODAPÉ ELEGANTE ==================== -->
+  <footer class="bg-[#0D080B] text-white pt-16 pb-24 sm:pb-14 border-t border-amber-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand Info com Versão Dourada Luminosa sobre Fundo Escuro (Referência 2) -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="inline-block">
+            <svg class="h-20 sm:h-24 w-auto gold-dark-glow" viewBox="0 0 640 205" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Hellen Zachetto Studio de Beleza Dourado Luminoso">
+              <defs>
+                <linearGradient id="officialGoldDark" x1="0%" y1="0%" x2="100%" y2="85%">
+                  <stop offset="0%" stop-color="#D4AF37" />
+                  <stop offset="30%" stop-color="#FCE38A" />
+                  <stop offset="55%" stop-color="#E6C35C" />
+                  <stop offset="80%" stop-color="#FFF0B3" />
+                  <stop offset="100%" stop-color="#C59B27" />
+                </linearGradient>
+              </defs>
+              <!-- Arabesco Esquerdo + Laço -->
+              <path d="M270 58 C246 40, 220 68, 203 61 C190 56, 195 41, 204 45 C213 49, 204 68, 176 64 C148 60, 122 50, 96 61" stroke="url(#officialGoldDark)" stroke-width="3.2" stroke-linecap="round"/>
+              <g transform="translate(88, 63) rotate(-15)">
+                <path d="M0 0 C-15 -14, -27 -8, -22 4 C-18 14, -6 8, 0 0 Z" stroke="url(#officialGoldDark)" stroke-width="2.8" fill="none"/>
+                <path d="M0 0 C15 -14, 27 -8, 22 4 C18 14, 6 8, 0 0 Z" stroke="url(#officialGoldDark)" stroke-width="2.8" fill="none"/>
+                <path d="M-3 3 L-16 21 M3 3 L16 21" stroke="url(#officialGoldDark)" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="3.2" fill="url(#officialGoldDark)"/>
+              </g>
+              <!-- Monograma hz -->
+              <text x="320" y="72" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="76" fill="url(#officialGoldDark)">hz</text>
+              <!-- Arabesco Direito + Laço -->
+              <path d="M370 58 C394 40, 420 68, 437 61 C450 56, 445 41, 436 45 C427 49, 436 68, 464 64 C492 60, 518 50, 544 61" stroke="url(#officialGoldDark)" stroke-width="3.2" stroke-linecap="round"/>
+              <g transform="translate(552, 63) rotate(15)">
+                <path d="M0 0 C-15 -14, -27 -8, -22 4 C-18 14, -6 8, 0 0 Z" stroke="url(#officialGoldDark)" stroke-width="2.8" fill="none"/>
+                <path d="M0 0 C15 -14, 27 -8, 22 4 C18 14, 6 8, 0 0 Z" stroke="url(#officialGoldDark)" stroke-width="2.8" fill="none"/>
+                <path d="M-3 3 L-16 21 M3 3 L16 21" stroke="url(#officialGoldDark)" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="3.2" fill="url(#officialGoldDark)"/>
+              </g>
+              <!-- Tipografia Principal -->
+              <text x="320" y="138" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-weight="700" font-size="50" letter-spacing="2.6" fill="url(#officialGoldDark)">HELLEN ZACHETTO</text>
+              <!-- Subtítulo -->
+              <text x="320" y="178" text-anchor="middle" font-family="'Cinzel', 'Playfair Display', serif" font-weight="600" font-size="24" letter-spacing="6" fill="url(#officialGoldDark)">STUDIO DE BELEZA</text>
+            </svg>
+          </div>
+          <p class="text-sm text-pink-100/75 leading-relaxed max-w-md">
+            Especialista em extensão de cílios volumosos, técnicas gringas, Linha Mega +30 dias, Lash Lifting e design de sobrancelhas em <strong class="text-white">Mauá - SP</strong>.
+          </p>
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 border border-amber-400/20 text-xs text-amber-200/90">
+            <i class="ph-fill ph-clock text-brand-goldBright"></i>
+            <span>Atendimento exclusivo mediante agendamento com hora marcada</span>
+          </div>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-serif text-lg font-semibold text-white">Navegação Rápida</h4>
+          <ul class="space-y-2.5 text-sm text-pink-100/75">
+            <li><a href="#inicio" class="hover:text-brand-bubblegum transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-brand-bubblegum transition-colors">Sobre Hellen Zachetto</a></li>
+            <li><a href="#catalogo" class="hover:text-brand-bubblegum transition-colors">Catálogo de Serviços</a></li>
+            <li><a href="#antes-depois" class="hover:text-brand-bubblegum transition-colors">Antes &amp; Depois</a></li>
+            <li><a href="#pagamento" class="hover:text-brand-bubblegum transition-colors">Formas de Pagamento</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Social -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-serif text-lg font-semibold text-white">Agende seu Horário</h4>
+          <p class="text-sm text-pink-100/75">
+            Localizado em <strong class="text-white">Mauá - SP</strong>. WhatsApp oficial: <a href="https://wa.me/5511964376374?text=Ol%C3%A1%2C%20Hellen!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20agendamento%20no%20Studio%20Hellen%20Zachetto%20Beauty." target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-bubblegum underline underline-offset-4 transition-colors">(11) 96437-6374</a>.
+          </p>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-3">
+            <button
+              onclick="openBookingModal()"
+              class="py-3 px-5 rounded-2xl btn-primary-gradient text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+              <span>Agendar pelo WhatsApp • (11) 96437-6374</span>
+            </button>
+            <a
+              href="https://www.instagram.com/hellenzachettobeauty?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-3 px-5 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
+            >
+              <i class="ph-bold ph-instagram-logo text-lg text-brand-bubblegum"></i>
+              <span>@hellenzachettobeauty</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pink-100/50">
+        <p>&copy; <span id="currentYear"></span> Studio Hellen Zachetto Beauty • Mauá - SP. Todos os direitos reservados.</p>
+        <p>Hellen Cristina Zachetto • Beleza &amp; Estética do Olhar</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <button
+    onclick="openBookingModal()"
+    aria-label="Agendar pelo WhatsApp"
+    class="whatsapp-ring fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105 cursor-pointer"
+  >
+    <i class="ph-fill ph-whatsapp-logo text-3xl sm:text-4xl"></i>
+  </button>
+
+  <!-- ==================== PRE-BOOKING WHATSAPP MODAL ==================== -->
+  <div
+    id="bookingModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-ink/60 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white w-full max-w-lg rounded-[2rem] shadow-2xl border border-pink-100 overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-gradient-to-r from-brand-magenta to-brand-bubblegum text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="ph-fill ph-calendar-heart text-2xl"></i>
+          <div>
+            <h3 id="modalTitle" class="font-serif text-xl font-bold leading-tight">Pré-Agendamento Rápido</h3>
+            <p class="text-xs text-pink-100">Studio Hellen Zachetto Beauty • Mauá - SP</p>
+          </div>
+        </div>
+        <button
+          onclick="closeBookingModal()"
+          aria-label="Fechar janela"
+          class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white transition-colors cursor-pointer"
+        >
+          <i class="ph-bold ph-x text-lg"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Service Selector -->
+        <div>
+          <label for="modalServiceSelect" class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">
+            Procedimento Desejado
+          </label>
+          <select
+            id="modalServiceSelect"
+            onchange="handleModalServiceChange()"
+            class="w-full px-4 py-3 rounded-2xl bg-brand-blush border border-pink-200 text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-magenta"
+          >
+            <!-- Options injected dynamically -->
+          </select>
+        </div>
+
+        <!-- Session Type (Aplicação vs Manutenção) -->
+        <div id="modalTypeWrapper">
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">
+            Tipo de Atendimento
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="typeAplicacaoBtn"
+              onclick="setModalSessionType('aplicacao')"
+              class="py-3 px-4 rounded-2xl border-2 border-brand-magenta bg-pink-50 text-brand-magenta font-bold text-xs sm:text-sm transition-all cursor-pointer"
+            >
+              Nova Aplicação
+            </button>
+            <button
+              type="button"
+              id="typeManutencaoBtn"
+              onclick="setModalSessionType('manutencao')"
+              class="py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm transition-all cursor-pointer"
+            >
+              Manutenção (15–20 dias)
+            </button>
+          </div>
+        </div>
+
+        <!-- Lash Color Option (Preto vs Fio Marrom) -->
+        <div id="modalColorWrapper">
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">
+            Cor do Fio
+          </label>
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              type="button"
+              id="colorPretoBtn"
+              onclick="setModalLashColor('preto')"
+              class="py-3 px-4 rounded-2xl border-2 border-brand-magenta bg-pink-50 text-brand-magenta font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+              <span class="w-3 h-3 rounded-full bg-neutral-900"></span>
+              <span>Fio Preto Clássico</span>
+            </button>
+            <button
+              type="button"
+              id="colorMarromBtn"
+              onclick="setModalLashColor('marrom')"
+              class="py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
+            >
+              <span class="w-3 h-3 rounded-full bg-[#6F4E37]"></span>
+              <span id="colorMarromLabel">Fio Marrom (+R$ 15)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Preferred Day/Period -->
+        <div>
+          <label for="modalPreferenceInput" class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">
+            Preferência de Dia ou Período (Opcional)
+          </label>
+          <input
+            id="modalPreferenceInput"
+            type="text"
+            placeholder="Ex: Sexta-feira à tarde ou Sábado pela manhã"
+            class="w-full px-4 py-3 rounded-2xl bg-brand-blush border border-pink-200 text-sm text-brand-ink placeholder:text-brand-muted/60 focus:outline-none focus:border-brand-magenta"
+          />
+        </div>
+
+        <!-- Estimated Investment Summary Card -->
+        <div class="p-4 rounded-2xl bg-brand-blush border border-pink-200/80 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-brand-muted">Investimento Estimado</p>
+            <p id="modalSummaryNote" class="text-[11px] text-brand-deep mt-0.5">Aplicação • Fio Preto</p>
+          </div>
+          <div class="text-right">
+            <span id="modalTotalPrice" class="font-serif text-2xl font-bold text-brand-magenta">R$ 110,00</span>
+          </div>
+        </div>
+
+        <!-- Send to WhatsApp CTA -->
+        <button
+          type="button"
+          onclick="sendBookingToWhatsApp()"
+          class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition-all cursor-pointer"
+        >
+          <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+          <span>Enviar Agendamento no WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // 1. FACTUAL SERVICE CATALOG DATA (100% faithful to prompt)
+    const CATEGORIES = [
+      {
+        id: 'tradicionais',
+        title: 'Extensão de Cílios - Estilos Tradicionais',
+        subtitle: 'Técnicas clássicas e gringas com mapeamento personalizado para o seu olhar.',
+        brownFee: 15,
+        transparencyNote: 'Nota de transparência: Técnicas com Fio Marrom nesta categoria possuem taxa adicional de R$ 15,00. Intervalo de Manutenção: 15 a 20 dias.',
+        maintenanceInterval: '15 a 20 dias',
+        badge: 'Estilos Tradicionais'
+      },
+      {
+        id: 'mega',
+        title: 'Linha Mega - Volume +30 Dias',
+        subtitle: 'Máxima densidade, impacto e retenção prolongada acima de 30 dias.',
+        brownFee: 25,
+        transparencyNote: 'Nota de transparência: Técnicas com Fio Marrom na Linha Mega possuem taxa adicional de R$ 25,00. Intervalo de Manutenção: 15 a 20 dias.',
+        maintenanceInterval: '15 a 20 dias',
+        badge: 'Volume +30 Dias'
+      },
+      {
+        id: 'sobrancelhas',
+        title: 'Sobrancelhas & Lash Lifting',
+        subtitle: 'Tratamento, curvatura natural e alinhamento estratégico para realçar sua expressão.',
+        brownFee: 0,
+        transparencyNote: 'Procedimentos voltados para realce e tratamento dos fios naturais com acabamento limpo e sofisticado.',
+        maintenanceInterval: null,
+        badge: 'Cílios Naturais & Sobrancelhas'
+      }
+    ];
+
+    const SERVICES = [
+      // Categoria 1: Extensão de Cílios - Estilos Tradicionais (10 serviços)
+      { id: 'wispy', category: 'tradicionais', name: 'Volume Wispy', note: 'Efeito texturizado com picos estratégicos inspirados nas técnicas gringas.', price: 110, maintenance: 90, highlight: 'Mais Pedido' },
+      { id: 'anime', category: 'tradicionais', name: 'Volume Anime', note: 'Finalizado com rímel incolor para efeito boneca delicado e definido.', price: 110, maintenance: 90, highlight: 'Tendência Gringa' },
+      { id: 'aurora', category: 'tradicionais', name: 'Volume Aurora', note: 'Leveza luminosa com preenchimento elegante e olhar aberto.', price: 110, maintenance: 90 },
+      { id: 'fox-eyes', category: 'tradicionais', name: 'Fox Eyes', note: 'Alongamento diagonal no canto externo para efeito olhar delineado e felino.', price: 110, maintenance: 90 },
+      { id: 'jade', category: 'tradicionais', name: 'Volume Jade', note: 'Efeito rímel/molhado sofisticado com fios fechados e brilho sutil.', price: 100, maintenance: 80 },
+      { id: 'afrodite', category: 'tradicionais', name: 'Volume Afrodite', note: 'Curvatura envolvente e feminilidade marcante com toque sedoso.', price: 100, maintenance: 80 },
+      { id: 'atena', category: 'tradicionais', name: 'Volume Atena', note: 'Equilíbrio perfeito entre definição e volume médio harmonioso.', price: 100, maintenance: 80 },
+      { id: 'brasileiro', category: 'tradicionais', name: 'Volume Brasileiro', note: 'Fios em formato Y que entregam preenchimento natural e ótima retenção.', price: 90, maintenance: 70, highlight: 'Clássico' },
+      { id: 'sirena', category: 'tradicionais', name: 'Efeito Sirena', note: 'Alongamento suave nas extremidades para um olhar sedutor e delicado.', price: 95, maintenance: 75 },
+      { id: 'cleopatra', category: 'tradicionais', name: 'Volume Cleopatra', note: 'Definição marcante da linha dos cílios com elegância atemporal.', price: 95, maintenance: 75 },
+
+      // Categoria 2: Linha Mega - Volume +30 Dias (3 serviços)
+      { id: 'mega-brasileiro', category: 'mega', name: 'Mega Brasileiro (Volume +30 dias)', note: 'Alta densidade com fios tecnológicos e retenção superior a 30 dias.', price: 130, maintenance: 100, highlight: 'Volume +30 Dias' },
+      { id: 'volume-zachetto', category: 'mega', name: 'Volume Zachetto (Volume +30 dias)', note: 'Técnica exclusiva assinatura do estúdio: volume glamouroso e durabilidade +30 dias.', price: 130, maintenance: 100, highlight: 'Assinatura Studio' },
+      { id: 'mega-fox-eyes', category: 'mega', name: 'Mega Fox Eyes (Volume +30 dias)', note: 'Efeito gatinho super volumoso e intenso com durabilidade +30 dias.', price: 150, maintenance: 100, highlight: 'Super Volume' },
+
+      // Categoria 3: Sobrancelhas & Lash Lifting (4 serviços)
+      { id: 'lash-lifting', category: 'sobrancelhas', name: 'Lash Lifting', note: 'Curvatura e tratamento nutritivo para cílios naturais sem necessidade de manutenção.', price: 100, maintenance: null },
+      { id: 'brow-lamination', category: 'sobrancelhas', name: 'Brow Lamination', note: 'Procedimento na sobrancelha com alinhamento moderno e durabilidade de até 2 meses.', price: 100, maintenance: null, highlight: 'Dura até 2 meses' },
+      { id: 'design-henna', category: 'sobrancelhas', name: 'Design com Henna', note: 'Mapeamento facial personalizado com preenchimento e definição em henna.', price: 35, maintenance: null },
+      { id: 'design-simples', category: 'sobrancelhas', name: 'Design Simples', note: 'Alinhamento e limpeza estratégica respeitando o formato natural das sobrancelhas.', price: 25, maintenance: null }
+    ];
+
+    // State
+    let activeFilter = 'all';
+    let simulateBrownLash = false;
+
+    // Modal State
+    let modalState = {
+      serviceId: 'wispy',
+      sessionType: 'aplicacao', // 'aplicacao' | 'manutencao'
+      lashColor: 'preto' // 'preto' | 'marrom'
+    };
+
+    // Format Currency BRL
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // 2. RENDER CATALOG SECTIONS & CARDS
+    function renderCatalog() {
+      const container = document.getElementById('catalogContainer');
+      container.innerHTML = '';
+
+      const filteredCategories = activeFilter === 'all'
+        ? CATEGORIES
+        : CATEGORIES.filter(cat => cat.id === activeFilter);
+
+      filteredCategories.forEach(category => {
+        const categoryServices = SERVICES.filter(s => s.category === category.id);
+        const brownAddition = simulateBrownLash && category.brownFee > 0 ? category.brownFee : 0;
+
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'space-y-6';
+
+        // Category Header + Transparency Banner
+        sectionEl.innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span class="inline-block text-xs font-bold uppercase tracking-[0.2em] text-brand-magenta mb-1">
+                ${category.badge}
+              </span>
+              <h3 class="font-serif text-2xl sm:text-3xl font-bold text-brand-ink">
+                ${category.title}
+              </h3>
+              <p class="text-sm text-brand-muted mt-1">${category.subtitle}</p>
+            </div>
+            ${category.maintenanceInterval ? `
+              <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white border border-pink-200/80 text-xs font-semibold text-brand-deep self-start md:self-auto shadow-sm">
+                <i class="ph-fill ph-calendar-blank text-brand-magenta text-base"></i>
+                <span>Intervalo de Manutenção: <strong>${category.maintenanceInterval}</strong></span>
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Mandatory Transparency Banner -->
+          <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-pink-100/80 via-white to-amber-50/80 border border-pink-200 flex items-start sm:items-center gap-3.5 shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-brand-magenta text-white flex items-center justify-center shrink-0">
+              <i class="ph-fill ph-sparkle text-lg"></i>
+            </div>
+            <p class="text-xs sm:text-sm font-medium text-brand-ink leading-relaxed">
+              ${category.transparencyNote}
+            </p>
+          </div>
+
+          <!-- Service Cards Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            ${categoryServices.map(service => {
+              const finalPrice = service.price + brownAddition;
+              const finalMaintenance = service.maintenance !== null ? service.maintenance + brownAddition : null;
+
+              return `
+                <article class="group bg-white rounded-3xl border border-pink-100/90 hover:border-brand-magenta/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between overflow-hidden">
+                  <div>
+                    <!-- Dual Before / After Visual Preview Placeholder -->
+                    <div class="relative h-44 bg-gradient-to-br from-brand-blush via-pink-50 to-amber-50/60 border-b border-pink-100 p-3 flex flex-col justify-between overflow-hidden">
+                      <div class="flex items-center justify-between z-10">
+                        ${service.highlight ? `
+                          <span class="px-2.5 py-1 rounded-full bg-brand-magenta text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                            ${service.highlight}
+                          </span>
+                        ` : '<span></span>'}
+                        ${simulateBrownLash && category.brownFee > 0 ? `
+                          <span class="px-2.5 py-1 rounded-full bg-[#6F4E37] text-white text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-200"></span> Fio Marrom (+R$ ${category.brownFee})
+                          </span>
+                        ` : ''}
+                      </div>
+
+                      <!-- Styled Dual Split Preview for Before & After Photo -->
+                      <div class="my-auto grid grid-cols-2 gap-2 pt-1">
+                        <div class="rounded-xl bg-white/85 border border-pink-100/80 py-3 px-2 text-center">
+                          <span class="block text-[9px] font-bold uppercase tracking-wider text-stone-400">Antes</span>
+                          <i class="ph-thin ph-eye-closed text-2xl text-stone-400 my-0.5"></i>
+                          <span class="block text-[10px] text-stone-500">Foto Natural</span>
+                        </div>
+                        <div class="rounded-xl bg-white border border-pink-200/80 py-3 px-2 text-center shadow-sm">
+                          <span class="block text-[9px] font-bold uppercase tracking-wider text-brand-magenta">Depois</span>
+                          <i class="ph-fill ph-eye text-2xl text-brand-magenta my-0.5"></i>
+                          <span class="block text-[10px] font-semibold text-brand-ink">Resultado</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 sm:p-6">
+                      <h4 class="font-serif text-xl font-bold text-brand-ink group-hover:text-brand-magenta transition-colors">
+                        ${service.name}
+                      </h4>
+                      <p class="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
+                        ${service.note}
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Pricing & Action Footer -->
+                  <div class="px-5 sm:px-6 pb-6 pt-2 space-y-4">
+                    <div class="p-3.5 rounded-2xl bg-brand-blush border border-pink-100 flex items-center justify-between gap-2">
+                      <div>
+                        <span class="block text-[11px] font-semibold text-brand-muted">Investimento</span>
+                        <span class="font-serif text-xl font-bold text-brand-ink">${formatBRL(finalPrice)}</span>
+                      </div>
+
+                      ${finalMaintenance !== null ? `
+                        <div class="text-right border-l border-pink-200 pl-3">
+                          <span class="block text-[11px] font-semibold text-brand-muted">Manutenção</span>
+                          <span class="text-base font-bold text-brand-magenta">${formatBRL(finalMaintenance)}</span>
+                        </div>
+                      ` : `
+                        <div class="text-right">
+                          <span class="inline-block px-2.5 py-1 rounded-lg bg-white text-[11px] font-semibold text-brand-deep border border-pink-100">
+                            Sessão Única
+                          </span>
+                        </div>
+                      `}
+                    </div>
+
+                    <button
+                      onclick="openBookingModal('${service.id}')"
+                      class="w-full py-3 px-4 rounded-2xl btn-primary-gradient text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                    >
+                      <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                      <span>Agendar este procedimento</span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+
+        container.appendChild(sectionEl);
+      });
+    }
+
+    // 3. FILTER TABS & BROWN LASH TOGGLE LISTENERS
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+
+        document.querySelectorAll('.filter-tab').forEach(tab => {
+          tab.classList.remove('btn-primary-gradient', 'text-white', 'shadow-sm');
+          tab.classList.add('bg-brand-blush', 'text-brand-muted', 'border', 'border-pink-100');
+        });
+
+        btn.classList.remove('bg-brand-blush', 'text-brand-muted', 'border', 'border-pink-100');
+        btn.classList.add('btn-primary-gradient', 'text-white', 'shadow-sm');
+
+        renderCatalog();
+      });
+    });
+
+    const brownToggle = document.getElementById('brownLashToggle');
+    const brownKnob = document.getElementById('brownLashKnob');
+    brownToggle.addEventListener('click', () => {
+      simulateBrownLash = !simulateBrownLash;
+      brownToggle.setAttribute('aria-checked', String(simulateBrownLash));
+
+      if (simulateBrownLash) {
+        brownToggle.classList.remove('bg-pink-200');
+        brownToggle.classList.add('bg-[#6F4E37]');
+        brownKnob.classList.remove('translate-x-0');
+        brownKnob.classList.add('translate-x-6');
+      } else {
+        brownToggle.classList.add('bg-pink-200');
+        brownToggle.classList.remove('bg-[#6F4E37]');
+        brownKnob.classList.add('translate-x-0');
+        brownKnob.classList.remove('translate-x-6');
+      }
+
+      renderCatalog();
+    });
+
+    // 4. PRE-BOOKING MODAL LOGIC
+    function populateModalSelect() {
+      const select = document.getElementById('modalServiceSelect');
+      select.innerHTML = CATEGORIES.map(cat => {
+        const items = SERVICES.filter(s => s.category === cat.id);
+        return `
+          <optgroup label="${cat.title}">
+            ${items.map(s => `<option value="${s.id}">${s.name} — ${formatBRL(s.price)}</option>`).join('')}
+          </optgroup>
+        `;
+      }).join('');
+    }
+
+    function openBookingModal(serviceIdentifier) {
+      const modal = document.getElementById('bookingModal');
+      const select = document.getElementById('modalServiceSelect');
+
+      // Find service by id or name fallback
+      let found = SERVICES.find(s => s.id === serviceIdentifier || s.name === serviceIdentifier);
+      if (!found) found = SERVICES[0];
+
+      modalState.serviceId = found.id;
+      modalState.sessionType = 'aplicacao';
+      modalState.lashColor = simulateBrownLash ? 'marrom' : 'preto';
+
+      select.value = found.id;
+      updateModalUI();
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleModalServiceChange() {
+      const select = document.getElementById('modalServiceSelect');
+      modalState.serviceId = select.value;
+      modalState.sessionType = 'aplicacao';
+      updateModalUI();
+    }
+
+    function setModalSessionType(type) {
+      modalState.sessionType = type;
+      updateModalUI();
+    }
+
+    function setModalLashColor(color) {
+      modalState.lashColor = color;
+      updateModalUI();
+    }
+
+    function updateModalUI() {
+      const service = SERVICES.find(s => s.id === modalState.serviceId) || SERVICES[0];
+      const category = CATEGORIES.find(c => c.id === service.category);
+
+      const typeWrapper = document.getElementById('modalTypeWrapper');
+      const colorWrapper = document.getElementById('modalColorWrapper');
+      const typeAppBtn = document.getElementById('typeAplicacaoBtn');
+      const typeManBtn = document.getElementById('typeManutencaoBtn');
+      const colorPretoBtn = document.getElementById('colorPretoBtn');
+      const colorMarromBtn = document.getElementById('colorMarromBtn');
+      const colorMarromLabel = document.getElementById('colorMarromLabel');
+
+      // Show/Hide Maintenance toggle if service has maintenance
+      if (service.maintenance !== null) {
+        typeWrapper.classList.remove('hidden');
+      } else {
+        typeWrapper.classList.add('hidden');
+        modalState.sessionType = 'aplicacao';
+      }
+
+      // Show/Hide Lash Color selector if service allows Brown Lash
+      if (category.brownFee > 0) {
+        colorWrapper.classList.remove('hidden');
+        colorMarromLabel.textContent = `Fio Marrom (+R$ ${category.brownFee})`;
+      } else {
+        colorWrapper.classList.add('hidden');
+        modalState.lashColor = 'preto';
+      }
+
+      // Style Session Type buttons
+      if (modalState.sessionType === 'aplicacao') {
+        typeAppBtn.className = 'py-3 px-4 rounded-2xl border-2 border-brand-magenta bg-pink-50 text-brand-magenta font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        typeManBtn.className = 'py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm transition-all cursor-pointer';
+      } else {
+        typeManBtn.className = 'py-3 px-4 rounded-2xl border-2 border-brand-magenta bg-pink-50 text-brand-magenta font-bold text-xs sm:text-sm transition-all cursor-pointer';
+        typeAppBtn.className = 'py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm transition-all cursor-pointer';
+      }
+
+      // Style Lash Color buttons
+      if (modalState.lashColor === 'preto') {
+        colorPretoBtn.className = 'py-3 px-4 rounded-2xl border-2 border-brand-magenta bg-pink-50 text-brand-magenta font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer';
+        colorMarromBtn.className = 'py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer';
+      } else {
+        colorMarromBtn.className = 'py-3 px-4 rounded-2xl border-2 border-[#6F4E37] bg-amber-50 text-[#6F4E37] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer';
+        colorPretoBtn.className = 'py-3 px-4 rounded-2xl border border-pink-200 bg-white text-brand-muted font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer';
+      }
+
+      // Calculate total price
+      let basePrice = modalState.sessionType === 'manutencao' && service.maintenance !== null
+        ? service.maintenance
+        : service.price;
+      let extraFee = (category.brownFee > 0 && modalState.lashColor === 'marrom') ? category.brownFee : 0;
+      let total = basePrice + extraFee;
+
+      const sessionLabel = modalState.sessionType === 'manutencao' ? 'Manutenção (15–20 dias)' : 'Aplicação';
+      const colorLabel = category.brownFee > 0
+        ? (modalState.lashColor === 'marrom' ? ` • Fio Marrom (+R$ ${category.brownFee},00)` : ' • Fio Preto')
+        : '';
+
+      document.getElementById('modalSummaryNote').textContent = `${sessionLabel}${colorLabel}`;
+      document.getElementById('modalTotalPrice').textContent = formatBRL(total);
+    }
+
+    function sendBookingToWhatsApp() {
+      const service = SERVICES.find(s => s.id === modalState.serviceId) || SERVICES[0];
+      const category = CATEGORIES.find(c => c.id === service.category);
+      const preference = document.getElementById('modalPreferenceInput').value.trim();
+
+      let basePrice = modalState.sessionType === 'manutencao' && service.maintenance !== null
+        ? service.maintenance
+        : service.price;
+      let extraFee = (category.brownFee > 0 && modalState.lashColor === 'marrom') ? category.brownFee : 0;
+      let total = basePrice + extraFee;
+
+      const sessionText = modalState.sessionType === 'manutencao' ? 'Manutenção' : 'Nova Aplicação';
+      const colorText = category.brownFee > 0
+        ? (modalState.lashColor === 'marrom' ? `\n• Cor do Fio: Fio Marrom (+R$ ${category.brownFee},00)` : '\n• Cor do Fio: Fio Preto')
+        : '';
+      const prefText = preference ? `\n• Preferência de horário: ${preference}` : '';
+
+      const message = `Olá, Hellen! Gostaria de agendar um horário no *Studio Hellen Zachetto Beauty* (Mauá - SP) ✨\n\n` +
+        `• *Procedimento:* ${service.name}\n` +
+        `• *Modalidade:* ${sessionText}${colorText}\n` +
+        `• *Valor estimado:* ${formatBRL(total)}${prefText}\n\n` +
+        `Poderia me informar os horários disponíveis?`;
+
+      // Official WhatsApp link bound directly to Hellen Zachetto's number (11) 96437-6374
+      const officialWhatsAppNumber = '5511964376374';
+      const whatsappUrl = `https://wa.me/${officialWhatsAppNumber}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      closeBookingModal();
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('bookingModal').addEventListener('click', (e) => {
+      if (e.target.id === 'bookingModal') closeBookingModal();
+    });
+
+    // 5. COPY PIX KEY FUNCTIONALITY (with iFrame-safe fallback)
+    function copyPixKey() {
+      const pixKey = '452.625.938-10';
+      const btn = document.getElementById('copyPixBtn');
+      const icon = document.getElementById('copyPixIcon');
+      const label = document.getElementById('copyPixLabel');
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = pixKey;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+
+      try {
+        document.execCommand('copy');
+        icon.className = 'ph-bold ph-check-circle text-lg';
+        label.textContent = 'Chave PIX Copiada!';
+        btn.classList.remove('btn-primary-gradient');
+        btn.classList.add('bg-emerald-600');
+
+        setTimeout(() => {
+          icon.className = 'ph-bold ph-copy text-lg';
+          label.textContent = 'Copiar Chave PIX';
+          btn.classList.add('btn-primary-gradient');
+          btn.classList.remove('bg-emerald-600');
+        }, 2600);
+      } catch (err) {
+        label.textContent = 'CPF: 452.625.938-10';
+      } finally {
+        document.body.removeChild(tempInput);
+      }
+    }
+
+    // 6. INTERACTIVE BEFORE & AFTER SLIDERS
+    function initBeforeAfterSliders() {
+      document.querySelectorAll('[data-slider]').forEach(container => {
+        const afterLayer = container.querySelector('.ba-after-layer');
+        const handle = container.querySelector('.ba-handle');
+        let isDragging = false;
+
+        function updatePosition(clientX) {
+          const rect = container.getBoundingClientRect();
+          let offsetX = clientX - rect.left;
+          offsetX = Math.max(0, Math.min(offsetX, rect.width));
+          const percentage = (offsetX / rect.width) * 100;
+
+          afterLayer.style.clipPath = `inset(0 0 0 ${percentage}%)`;
+          handle.style.left = `${percentage}%`;
+        }
+
+        container.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          updatePosition(e.clientX);
+        });
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          updatePosition(e.clientX);
+        });
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        container.addEventListener('touchstart', (e) => {
+          isDragging = true;
+          if (e.touches.length > 0) updatePosition(e.touches[0].clientX);
+        }, { passive: true });
+        container.addEventListener('touchmove', (e) => {
+          if (!isDragging || e.touches.length === 0) return;
+          updatePosition(e.touches[0].clientX);
+        }, { passive: true });
+        container.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+      });
+    }
+
+    // 7. MOBILE MENU & INITIALIZATION
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      populateModalSelect();
+      renderCatalog();
+      initBeforeAfterSliders();
+    });
+  </script>
+</body>
+</html>
+```

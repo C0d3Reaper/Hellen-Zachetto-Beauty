@@ -10,17 +10,22 @@ src/tailwind.css    estilos próprios do site
 tailwind.config.js  cores, fontes e sombras da marca
 img/                fotos em WebP (ver img/LEIA-ME.md)
 404.html, favicon.svg, robots.txt, sitemap.xml
-_headers            cache e segurança no Cloudflare Pages
+_headers            cache e segurança no Cloudflare
+wrangler.jsonc      configuração do Worker (o que publicar)
+worker/index.js     rota /api/avaliacoes; o resto são os arquivos estáticos
+.assetsignore       arquivos que não ficam públicos
 ```
 
-## Publicar no Cloudflare Pages
+## Publicar no Cloudflare
 
-Workers e Pages → Criar → aba **Pages** → Conectar ao Git → este repositório.
-- Framework preset: **None**
-- Build command: *(vazio)*
-- Build output directory: *(vazio)* ou `/`
+O projeto está criado como **Worker com arquivos estáticos** (Trabalhadores e Páginas → hellen-zachetto-beauty).
+- Comando de construção: *(nenhum)*
+- Comando de implantação: `npx wrangler deploy`
+- Diretório raiz: `/`
 
-Cada commit na `main` publica sozinho. Não precisa de build no Cloudflare porque o `css/site.css` já vai pronto.
+O `wrangler.jsonc` diz o que publicar: os arquivos da raiz viram o site, `worker/index.js` responde `/api/avaliacoes`, e o `.assetsignore` impede que arquivos internos (package.json, src/, functions/, README...) fiquem públicos. Cada commit na `main` publica sozinho.
+
+Testar no computador igual ao Cloudflare: `npm install` e depois `npx wrangler dev`.
 
 ## Quando mudar classes do Tailwind no HTML
 
@@ -52,13 +57,13 @@ Toda mensagem que sai do site começa com "Vim pelo site" e termina com um códi
 
 ## Nota do Google automática
 
-`functions/api/avaliacoes.js` é uma Pages Function: o Cloudflare a publica sozinho, sem build. Ela consulta a Places API (New), guarda a resposta por 24h e o site mostra a nota e a quantidade de avaliações com link para o Google. Sem configuração, ou com menos de 5 avaliações (`MIN_AVALIACOES` no index.html), a nota simplesmente não aparece.
+`functions/api/avaliacoes.js` tem a lógica; `worker/index.js` a expõe em `/api/avaliacoes`. Ela consulta a Places API (New), guarda a resposta por 24h e o site mostra a nota e a quantidade de avaliações com link para o Google. Sem configuração, ou com menos de 5 avaliações (`MIN_AVALIACOES` no index.html), a nota simplesmente não aparece.
 
 Para ativar:
 1. Google Cloud Console: crie um projeto, ative o faturamento e a **Places API (New)**.
 2. Crie uma chave de API e restrinja-a só à Places API (New).
 3. Em Cotas, limite a Places API a umas 100 requisições por dia (trava contra cobrança surpresa).
 4. Descubra o Place ID do perfil (Place ID Finder do Google).
-5. Cloudflare Pages → Settings → Variables and Secrets: `GOOGLE_PLACES_API_KEY` (Secret) e `GOOGLE_PLACE_ID`. Faça um novo deploy.
+5. No Worker: Configurações → Variáveis e segredos: `GOOGLE_PLACES_API_KEY` (segredo) e `GOOGLE_PLACE_ID`.
 
-O cache só funciona no domínio próprio. No `*.pages.dev`, cada visita consulta o Google, por isso ative depois de ligar o domínio.
+O cache só funciona no domínio próprio. No endereço `*.workers.dev`, cada visita consulta o Google, por isso ative depois de ligar o domínio.

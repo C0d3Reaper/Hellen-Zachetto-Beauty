@@ -1,179 +1,61 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio Hellen Zachetto Beauty | Extensão de Cílios & Sobrancelhas em Mauá - SP</title>
+  <title>Extensão de Cílios e Sobrancelhas em Mauá - SP | Studio Hellen Zachetto Beauty</title>
   <meta name="description" content="Realce a beleza do seu olhar no Studio Hellen Zachetto Beauty em Mauá - SP. Especialista em cílios volumosos, técnicas gringas, Linha Mega +30 dias, Lash Lifting e Brow Lamination." />
+  <meta name="theme-color" content="#E11D74" />
+  <!-- PREENCHER: domínio definitivo (aparece também em og:url, og:image, robots.txt e sitemap.xml) -->
+  <link rel="canonical" href="https://PREENCHER-DOMINIO.com.br/" />
 
-  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans -->
+  <!-- Open Graph: prévia do link no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Studio Hellen Zachetto Beauty" />
+  <meta property="og:title" content="Studio Hellen Zachetto Beauty | Cílios e Sobrancelhas em Mauá - SP" />
+  <meta property="og:description" content="Extensão de cílios, Linha Mega +30 dias, Lash Lifting e Brow Lamination em Mauá - SP. Veja os valores e agende pelo WhatsApp." />
+  <meta property="og:url" content="https://PREENCHER-DOMINIO.com.br/" />
+  <!-- PREENCHER: img/og-capa.jpg em 1200x630 (JPG) -->
+  <meta property="og:image" content="https://PREENCHER-DOMINIO.com.br/img/og-capa.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Ícones Phosphor (versão fixa, só os pesos usados no site) -->
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/regular/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/fill/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/bold/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.2/src/thin/style.css" />
 
-  <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <!-- CSS gerado a partir de src/tailwind.css (ver README: npm run css) -->
+  <link rel="stylesheet" href="css/site.css" />
 
-  <!-- Tailwind Custom Theme Configuration -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              magenta: '#E11D74',
-              bubblegum: '#EC407A',
-              softPink: '#F48FB1',
-              deep: '#9D174D',
-              blush: '#FFF8FA',
-              petal: '#FCE7F3',
-              gold: '#C59B27',
-              goldBright: '#E6C35C',
-              goldDark: '#9A7414',
-              roseGold: '#C59B27',
-              roseGoldLight: '#F4E3D7',
-              ink: '#1F1219',
-              muted: '#6B4C5B'
-            }
-          },
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            display: ['"Cinzel"', '"Playfair Display"', 'serif'],
-            script: ['"Great Vibes"', 'cursive'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            'soft': '0 10px 35px -5px rgba(225, 29, 116, 0.09)',
-            'gold': '0 10px 30px -6px rgba(197, 155, 39, 0.25)',
-            'glow': '0 12px 28px -6px rgba(225, 29, 116, 0.35)',
-            'card': '0 4px 20px -2px rgba(31, 18, 25, 0.05)'
-          }
-        }
-      }
-    };
+  <!-- Dados para o Google (SEO local). PREENCHER: endereço completo e horários quando ela quiser divulgar. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Studio Hellen Zachetto Beauty",
+    "url": "https://PREENCHER-DOMINIO.com.br/",
+    "image": "https://PREENCHER-DOMINIO.com.br/img/og-capa.jpg",
+    "telephone": "+55-11-96437-6374",
+    "priceRange": "R$ 25 - R$ 150",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Mauá",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.instagram.com/hellenzachettobeauty"]
+  }
   </script>
-
-  <style>
-    body {
-      background-color: #FFF8FA;
-      color: #1F1219;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Subtle glassmorphism and decorative gradients */
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .hero-gradient {
-      background:
-        radial-gradient(circle at 50% 12%, rgba(244, 143, 177, 0.22) 0%, rgba(255, 248, 250, 0) 52%),
-        radial-gradient(circle at 85% 35%, rgba(236, 64, 122, 0.12) 0%, rgba(255, 248, 250, 0) 50%),
-        radial-gradient(circle at 12% 75%, rgba(197, 155, 39, 0.12) 0%, rgba(255, 248, 250, 0) 50%),
-        #FFF8FA;
-    }
-
-    .catalog-pink-banner {
-      background: linear-gradient(135deg, #F48FB1 0%, #EC407A 55%, #E11D74 100%);
-    }
-
-    .text-gradient-magenta {
-      background: linear-gradient(135deg, #E11D74 0%, #EC407A 55%, #C59B27 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .gold-foil-glow {
-      filter: drop-shadow(0 2px 10px rgba(197, 155, 39, 0.22));
-    }
-
-    .gold-dark-glow {
-      filter: drop-shadow(0 0 12px rgba(230, 195, 92, 0.55));
-    }
-
-    .btn-primary-gradient {
-      background: linear-gradient(135deg, #E11D74 0%, #EC407A 100%);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-primary-gradient:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -6px rgba(225, 29, 116, 0.45);
-    }
-
-    /* Custom Before/After Interactive Slider */
-    .ba-slider-container {
-      position: relative;
-      overflow: hidden;
-      user-select: none;
-      touch-action: pan-y;
-    }
-    .ba-after-layer {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      clip-path: inset(0 0 0 50%);
-    }
-    .ba-handle {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 3px;
-      background: #FFFFFF;
-      box-shadow: 0 0 12px rgba(0, 0, 0, 0.28);
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
-    .ba-handle-circle {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 42px;
-      height: 42px;
-      border-radius: 9999px;
-      background: linear-gradient(135deg, #E11D74, #FF2E88);
-      border: 3px solid #FFFFFF;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 6px 16px rgba(225, 29, 116, 0.4);
-    }
-
-    /* Hide scrollbar on filter pills */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Gentle floating animation for WhatsApp button */
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.7; }
-      70% { transform: scale(1.25); opacity: 0; }
-      100% { transform: scale(1.25); opacity: 0; }
-    }
-    .whatsapp-ring::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background-color: #25D366;
-      z-index: -1;
-      animation: pulseRing 2.2s infinite;
-    }
-  </style>
 </head>
 <body class="antialiased selection:bg-brand-magenta selection:text-white">
 
@@ -414,6 +296,8 @@
             <!-- Main Editorial Frame Card -->
             <div class="relative rounded-[2rem] overflow-hidden bg-white p-3 shadow-soft border border-pink-100">
               <div class="relative aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-[#F8BBD0]/60 via-rose-50 to-amber-50 flex flex-col items-center justify-center text-center p-6">
+                <!-- FOTO PRINCIPAL: salve como img/hero.webp (retrato ~1000x1250). Enquanto não existir, aparece o desenho abaixo. -->
+                <img src="img/hero.webp" alt="Extensão de cílios feita no Studio Hellen Zachetto Beauty" width="1000" height="1250" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover z-10" onerror="this.remove()" />
                 <!-- Artistic SVG Lash & Eye Illustration + Photo Placeholder -->
                 <div class="w-24 h-24 rounded-full bg-white/95 shadow-soft flex items-center justify-center mb-4 border border-amber-200/80">
                   <svg class="w-14 h-14 text-brand-magenta" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -478,8 +362,10 @@
 
               <!-- Center Portrait Frame Placeholder -->
               <div class="my-auto text-center py-6">
-                <div class="w-28 h-28 mx-auto rounded-full bg-white border-4 border-pink-100 shadow-soft flex items-center justify-center mb-4">
+                <div class="relative overflow-hidden w-28 h-28 mx-auto rounded-full bg-white border-4 border-pink-100 shadow-soft flex items-center justify-center mb-4">
                   <i class="ph-thin ph-user-circle text-6xl text-brand-magenta/70"></i>
+                  <!-- RETRATO: salve como img/hellen.webp (quadrado ~600x600) -->
+                  <img src="img/hellen.webp" alt="Hellen Cristina Zachetto" width="600" height="600" loading="lazy" class="absolute inset-0 w-full h-full object-cover" onerror="this.remove()" />
                 </div>
                 <p class="font-serif text-lg font-semibold text-brand-ink">Hellen Cristina Zachetto</p>
                 <p class="text-xs text-brand-muted mt-1">Espaço reservado para retrato profissional</p>
@@ -681,7 +567,8 @@
 
         <!-- Showcase 1: Volume Wispy / Técnicas Gringas -->
         <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card">
-          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider
+            data-antes="img/galeria/volume-wispy-antes.webp" data-depois="img/galeria/volume-wispy-depois.webp">
             <!-- BEFORE Layer -->
             <div class="w-full h-full bg-gradient-to-br from-stone-200 via-stone-100 to-amber-50 flex flex-col items-center justify-center p-6 text-center">
               <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
@@ -722,7 +609,8 @@
 
         <!-- Showcase 2: Linha Mega +30 Dias -->
         <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card">
-          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider
+            data-antes="img/galeria/volume-zachetto-antes.webp" data-depois="img/galeria/volume-zachetto-depois.webp">
             <!-- BEFORE Layer -->
             <div class="w-full h-full bg-gradient-to-br from-stone-200 via-stone-100 to-rose-50 flex flex-col items-center justify-center p-6 text-center">
               <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
@@ -763,7 +651,8 @@
 
         <!-- Showcase 3: Brow Lamination & Lash Lifting -->
         <div class="bg-brand-blush rounded-3xl p-4 border border-pink-100 shadow-card md:col-span-2 lg:col-span-1">
-          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider>
+          <div class="ba-slider-container aspect-[4/3] rounded-2xl bg-gray-100 cursor-ew-resize" data-slider
+            data-antes="img/galeria/brow-lamination-antes.webp" data-depois="img/galeria/brow-lamination-depois.webp">
             <!-- BEFORE Layer -->
             <div class="w-full h-full bg-gradient-to-br from-stone-200 via-neutral-100 to-amber-50 flex flex-col items-center justify-center p-6 text-center">
               <span class="px-3 py-1 rounded-full bg-stone-800/80 text-white text-[11px] font-bold uppercase tracking-wider mb-2">Antes</span>
@@ -993,7 +882,7 @@
         <div class="md:col-span-4 space-y-4">
           <h4 class="font-serif text-lg font-semibold text-white">Agende seu Horário</h4>
           <p class="text-sm text-pink-100/75">
-            Localizado em <strong class="text-white">Mauá - SP</strong>. WhatsApp oficial: <a href="https://wa.me/5511964376374?text=Ol%C3%A1%2C%20Hellen!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20agendamento%20no%20Studio%20Hellen%20Zachetto%20Beauty." target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-bubblegum underline underline-offset-4 transition-colors">(11) 96437-6374</a>.
+            Localizado em <strong class="text-white">Mauá - SP</strong>. WhatsApp oficial: <a href="https://wa.me/5511964376374?text=Ol%C3%A1%2C%20Hellen!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20agendamento.%20%5Bs-rodape%5D" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-brand-bubblegum underline underline-offset-4 transition-colors">(11) 96437-6374</a>.
           </p>
           <div class="flex flex-col sm:flex-row md:flex-col gap-3">
             <button
@@ -1027,6 +916,7 @@
   <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
   <button
     onclick="openBookingModal()"
+    data-origem="flutuante"
     aria-label="Agendar pelo WhatsApp"
     class="whatsapp-ring fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl transition-transform hover:scale-105 cursor-pointer"
   >
@@ -1231,8 +1121,17 @@
     let modalState = {
       serviceId: 'wispy',
       sessionType: 'aplicacao', // 'aplicacao' | 'manutencao'
-      lashColor: 'preto' // 'preto' | 'marrom'
+      lashColor: 'preto', // 'preto' | 'marrom'
+      origem: 'site' // de qual parte do site veio o clique (vai no fim da mensagem)
     };
+
+    // Guarda de qual seção veio o clique em "Agendar", para medir qual botão traz mais clientes.
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[onclick*="openBookingModal"]');
+      if (!btn) return;
+      const area = btn.closest('section, header, footer');
+      modalState.origem = btn.dataset.origem || (area && (area.id || area.tagName.toLowerCase())) || 'flutuante';
+    }, true);
 
     // Format Currency BRL
     function formatBRL(value) {
@@ -1550,11 +1449,12 @@
         : '';
       const prefText = preference ? `\n• Preferência de horário: ${preference}` : '';
 
-      const message = `Olá, Hellen! Gostaria de agendar um horário no *Studio Hellen Zachetto Beauty* (Mauá - SP) ✨\n\n` +
+      // "Vim pelo site" + código no fim: é assim que se conta quantos agendamentos vieram do site.
+      const message = `Olá, Hellen! Vim pelo site e gostaria de agendar um horário no *Studio Hellen Zachetto Beauty* (Mauá - SP) ✨\n\n` +
         `• *Procedimento:* ${service.name}\n` +
         `• *Modalidade:* ${sessionText}${colorText}\n` +
         `• *Valor estimado:* ${formatBRL(total)}${prefText}\n\n` +
-        `Poderia me informar os horários disponíveis?`;
+        `Poderia me informar os horários disponíveis?\n\n[s-${modalState.origem}]`;
 
       // Official WhatsApp link bound directly to Hellen Zachetto's number (11) 96437-6374
       const officialWhatsAppNumber = '5511964376374';
@@ -1568,12 +1468,33 @@
       if (e.target.id === 'bookingModal') closeBookingModal();
     });
 
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeBookingModal();
+    });
+
     // 5. COPY PIX KEY FUNCTIONALITY (with iFrame-safe fallback)
     function copyPixKey() {
       const pixKey = '452.625.938-10';
       const btn = document.getElementById('copyPixBtn');
       const icon = document.getElementById('copyPixIcon');
       const label = document.getElementById('copyPixLabel');
+
+      const showCopied = () => {
+        icon.className = 'ph-bold ph-check-circle text-lg';
+        label.textContent = 'Chave PIX Copiada!';
+        btn.classList.remove('btn-primary-gradient');
+        btn.classList.add('bg-emerald-600');
+        setTimeout(() => {
+          icon.className = 'ph-bold ph-copy text-lg';
+          label.textContent = 'Copiar Chave PIX';
+          btn.classList.add('btn-primary-gradient');
+          btn.classList.remove('bg-emerald-600');
+        }, 2600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pixKey).then(showCopied).catch(() => { label.textContent = 'Chave: ' + pixKey; });
+        return;
+      }
 
       const tempInput = document.createElement('textarea');
       tempInput.value = pixKey;
@@ -1603,8 +1524,40 @@
     }
 
     // 6. INTERACTIVE BEFORE & AFTER SLIDERS
+    // Fotos reais do antes/depois: se img/galeria/<nome>-antes.webp e -depois.webp existirem,
+    // elas cobrem o desenho provisório. Se não existirem, o desenho continua aparecendo.
+    function loadSliderPhotos(container) {
+      const before = container.firstElementChild;
+      const after = container.querySelector('.ba-after-layer');
+      [[before, container.dataset.antes, 'Antes'], [after, container.dataset.depois, 'Depois']].forEach(([layer, src, label]) => {
+        if (!layer || !src) return;
+        const img = new Image();
+        img.alt = label;
+        img.draggable = false;
+        img.className = 'absolute inset-0 w-full h-full object-cover';
+        img.onload = () => {
+          if (layer === before) layer.classList.add('relative');
+          layer.appendChild(img);
+          const tag = document.createElement('span');
+          tag.textContent = label;
+          tag.className = 'absolute top-3 ' + (label === 'Antes' ? 'left-3 bg-stone-800/80' : 'right-3 bg-brand-magenta') + ' px-3 py-1 rounded-full text-white text-[11px] font-bold uppercase tracking-wider z-10';
+          layer.appendChild(tag);
+        };
+        img.src = src;
+      });
+    }
+
     function initBeforeAfterSliders() {
       document.querySelectorAll('[data-slider]').forEach(container => {
+        // Só baixa as fotos quando a cliente chega perto da seção (economiza 4G).
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) { io.disconnect(); loadSliderPhotos(container); }
+          }, { rootMargin: '400px' });
+          io.observe(container);
+        } else {
+          loadSliderPhotos(container);
+        }
         const afterLayer = container.querySelector('.ba-after-layer');
         const handle = container.querySelector('.ba-handle');
         let isDragging = false;
@@ -1668,4 +1621,3 @@
   </script>
 </body>
 </html>
-```

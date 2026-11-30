@@ -1,0 +1,12 @@
+{
+  "name": "hellen-zachetto-beauty",
+  "private": true,
+  "description": "Ferramentas de desenvolvimento. O site publicado não precisa de build: css/site.css já vai pronto no repositório.",
+  "scripts": {
+    "css": "tailwindcss -i src/tailwind.css -o css/site.css --minify",
+    "css:watch": "tailwindcss -i src/tailwind.css -o css/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.19"
+  }
+}

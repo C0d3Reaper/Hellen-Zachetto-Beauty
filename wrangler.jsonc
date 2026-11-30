@@ -1,0 +1,17 @@
+// Configuração do Worker "hellen-zachetto-beauty" (Cloudflare Workers + static assets).
+// O Cloudflare roda `npx wrangler deploy`, que lê este arquivo.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hellen-zachetto-beauty",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-11-01",
+  "assets": {
+    // Só o que está em public/ vai ao ar
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+  // Variáveis da nota do Google: configure no painel (Configurações → Variáveis e segredos):
+  //   GOOGLE_PLACES_API_KEY (segredo) e GOOGLE_PLACE_ID
+}

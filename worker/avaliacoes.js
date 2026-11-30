@@ -3,13 +3,13 @@
  * Busca nota e quantidade de avaliações do perfil no Google (Places API New)
  * e devolve { rating, count, url }. A chave fica só no servidor (variável de ambiente).
  *
- * Variáveis no Cloudflare Pages (Settings → Variables and Secrets):
+ * Variáveis no Worker (Configurações → Variáveis e segredos):
  *   GOOGLE_PLACES_API_KEY  (tipo Secret)
  *   GOOGLE_PLACE_ID        (ex.: ChIJ...)
  *
  * Cache: o resultado fica guardado por 24h no cache da Cloudflare, então o Google
  * é consultado no máximo algumas vezes por dia (bem dentro da cota grátis).
- * Atenção: o cache da Cloudflare só funciona no domínio próprio, não no *.pages.dev.
+ * Atenção: o cache da Cloudflare só funciona no domínio próprio, não no *.workers.dev.
  */
 const UM_DIA = 60 * 60 * 24;
 

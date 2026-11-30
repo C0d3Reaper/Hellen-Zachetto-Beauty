@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# PREENCHER: trocar pelo domínio definitivo
+Sitemap: https://PREENCHER-DOMINIO.com.br/sitemap.xml

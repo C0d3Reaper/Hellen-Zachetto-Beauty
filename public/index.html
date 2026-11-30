@@ -329,7 +329,7 @@
                     <p class="text-[11px] text-brand-muted">Cílios Volumosos &amp; Sobrancelhas</p>
                   </div>
                 </div>
-                <!-- Nota do Google: preenchida automaticamente por /api/avaliacoes (functions/api/avaliacoes.js).
+                <!-- Nota do Google: preenchida automaticamente por /api/avaliacoes (worker/avaliacoes.js).
                      Fica escondida enquanto a API não estiver configurada ou houver poucas avaliações. -->
                 <a id="googleRating" href="#" target="_blank" rel="noopener noreferrer" hidden
                    class="inline-flex items-center gap-1 text-xs font-bold text-brand-magenta bg-white px-2.5 py-1 rounded-full border border-pink-100 hover:border-brand-magenta/40 transition-colors"
@@ -1618,7 +1618,7 @@
 
     document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-    // 8. NOTA DO GOOGLE EM TEMPO REAL (via Cloudflare Pages Function, chave escondida no servidor)
+    // 8. NOTA DO GOOGLE EM TEMPO REAL (via Worker do Cloudflare, chave escondida no servidor)
     const MIN_AVALIACOES = 5; // só mostra a nota a partir dessa quantidade de avaliações
     function loadGoogleRating() {
       fetch('/api/avaliacoes')

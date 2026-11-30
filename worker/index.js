@@ -1,9 +1,9 @@
 /**
  * Worker do site (modo "Workers + static assets" do Cloudflare).
- * - /api/avaliacoes → nota do Google (mesma lógica da Pages Function)
+ * - /api/avaliacoes → nota do Google 
  * - todo o resto → arquivos estáticos (index.html, css, img...)
  */
-import { onRequestGet as avaliacoes } from '../functions/api/avaliacoes.js';
+import { onRequestGet as avaliacoes } from './avaliacoes.js';
 
 export default {
   async fetch(request, env, ctx) {

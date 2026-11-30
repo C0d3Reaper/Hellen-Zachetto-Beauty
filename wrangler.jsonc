@@ -6,8 +6,8 @@
   "main": "worker/index.js",
   "compatibility_date": "2025-11-01",
   "assets": {
-    // Publica a raiz do repositório; o que não deve ir ao ar está em .assetsignore
-    "directory": ".",
+    // Só o que está em public/ vai ao ar
+    "directory": "./public",
     "binding": "ASSETS",
     "not_found_handling": "404-page"
   },

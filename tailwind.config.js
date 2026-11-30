@@ -1,6 +1,6 @@
 /** Tema do site (era o tailwind.config que ficava dentro do index.html). */
 module.exports = {
-  content: ['./index.html'],
+  content: ['./public/index.html'],
   theme: {
     extend: {
       colors: {
